@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Химическая связь: заполни пропуски! 🧪</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #e8f5ff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            background-image: radial-gradient(#b3e0ff 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background-color: white;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 100, 200, 0.15);
+            border: 6px solid #4d94ff;
+            position: relative;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        
+        .container::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fad0c4, #a1c4fd);
+            z-index: -1;
+            border-radius: 30px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 4px dashed #4d94ff;
+        }
+        
+        h1 {
+            color: #0066cc;
+            font-size: 2.4rem;
+            margin: 0 0 15px 0;
+            text-shadow: 2px 2px 0 #cce6ff;
+        }
+        
+        .subtitle {
+            color: #3399ff;
+            font-size: 1.4rem;
+            margin: 0;
+            font-weight: 600;
+        }
+        
+        .emoji-title {
+            font-size: 2.8rem;
+            margin: 10px 0;
+        }
+        
+        .instructions {
+            background-color: #f0f9ff;
+            padding: 18px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            border-left: 6px solid #66b3ff;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: #004d99;
+        }
+        
+        .instructions p {
+            margin: 0;
+        }
+        
+        .text-exercise {
+            background-color: #f8fdff;
+            padding: 25px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            font-size: 1.25rem;
+            color: #003366;
+            border: 3px solid #b3d9ff;
+            position: relative;
+        }
+        
+        .text-exercise::after {
+            content: "📚";
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-size: 2.5rem;
+            background: white;
+            padding: 5px;
+            border-radius: 50%;
+            border: 3px solid #4d94ff;
+        }
+        
+        .gap {
+            display: inline-block;
+            margin: 0 5px;
+            min-width: 220px;
+        }
+        
+        .gap-number {
+            font-size: 0.8rem;
+            color: #ff6600;
+            font-weight: bold;
+            margin-right: 2px;
+        }
+        
+        select {
+            width: 100%;
+            padding: 10px 15px;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            border: 3px solid #80bfff;
+            background-color: #f0f9ff;
+            color: #003366;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        select:hover {
+            background-color: #e6f2ff;
+            border-color: #4d94ff;
+        }
+        
+        select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(77, 148, 255, 0.3);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 16px 32px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        #check-btn {
+            background-color: #4CAF50;
+            color: white;
+            box-shadow: 0 6px 0 #388E3C;
+        }
+        
+        #check-btn:hover {
+            background-color: #45a049;
+            transform: translateY(-3px);
+        }
+        
+        #reset-btn {
+            background-color: #ff9800;
+            color: white;
+            box-shadow: 0 6px 0 #cc7a00;
+        }
+        
+        #reset-btn:hover {
+            background-color: #e68900;
+            transform: translateY(-3px);
+        }
+        
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0;
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 18px;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: bold;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .score {
+            font-size: 2rem;
+            margin: 15px 0;
+            color: #0066cc;
+        }
+        
+        .correct {
+            background-color: #e7f7e7;
+            border: 4px solid #4CAF50;
+            color: #2e7d32;
+        }
+        
+        .incorrect {
+            background-color: #ffeaea;
+            border: 4px solid #f44336;
+            color: #c62828;
+        }
+        
+        .feedback-item {
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: left;
+            font-size: 1.1rem;
+        }
+        
+        .correct-answer {
+            background-color: #e7f7e7;
+            border-left: 5px solid #4CAF50;
+        }
+        
+        .wrong-answer {
+            background-color: #ffeaea;
+            border-left: 5px solid #f44336;
+        }
+        
+        .atom-decoration {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #a1c4fd 20%, #4d94ff 70%);
+            opacity: 0.7;
+            z-index: -1;
+        }
+        
+        .atom1 {
+            top: 10%;
+            left: 5%;
+        }
+        
+        .atom2 {
+            bottom: 10%;
+            right: 5%;
+            background: radial-gradient(circle, #ff9a9e 20%, #f44336 70%);
+        }
+        
+        .atom3 {
+            top: 40%;
+            right: 10%;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #a1ffce 20%, #4CAF50 70%);
+        }
+        
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        .total-gaps {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #0066cc;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .text-exercise {
+                font-size: 1.1rem;
+                padding: 20px;
+            }
+            
+            .gap {
+                min-width: 180px;
+            }
+            
+            select {
+                font-size: 1rem;
+            }
+            
+            .atom-decoration {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .gap {
+                min-width: 150px;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="atom-decoration atom1"></div>
+    <div class="atom-decoration atom2"></div>
+    <div class="atom-decoration atom3"></div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="emoji-title">🧪📚🦉</div>
+            <h1>Почему возникает химическая связь?</h1>
+            <div class="subtitle">Дидактическая игра для 8-го класса</div>
+        </div>
+        
+        <div class="instructions">
+            <p>📝 <strong>Задание:</strong> В тексте ниже пропущены 10 ключевых слов и словосочетаний. Восстановите их с помощью выпадающих списков. После заполнения всех пропусков нажмите кнопку "Проверить".</p>
+            <div class="total-gaps">Всего пропусков: 10</div>
+        </div>
+        
+        <div class="text-exercise">
+            Атомы благородных газов имеют <span class="gap" id="gap1-container"></span>, на котором у атома <span class="gap" id="gap2-container"></span> находится два электрона, а у остальных – <span class="gap" id="gap3-container"></span>. Атомы всех других элементов стремятся приобрести именно такую устойчивую электронную конфигурацию и часто достигают этого либо в результате <span class="gap" id="gap4-container"></span> электронов от других атомов, либо в результате <span class="gap" id="gap5-container"></span> другим атомам. Атомы, присоединившие чужие электроны, превращаются в <span class="gap" id="gap6-container"></span> ионы, или <span class="gap" id="gap7-container"></span>. Атомы, отдавшие свои электроны, превращаются в <span class="gap" id="gap8-container"></span> ионы, или <span class="gap" id="gap9-container"></span>. Понятно, что между катионами и анионами возникают силы электростатического притяжения, которые и будут удерживать их друг около друга, осуществляя тем самым <span class="gap" id="gap10-container"></span> химическую связь.
+        </div>
+        
+        <div class="controls">
+            <button id="check-btn">
+                <span>✅ Проверить</span>
+            </button>
+            <button id="reset-btn">
+                <span>🔄 Попробовать снова</span>
+            </button>
+        </div>
+        
+        <div class="result" id="result-container">
+            <div id="result-title"></div>
+            <div class="score" id="score-display"></div>
+            <div id="feedback"></div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Игра по химии для 8-го класса • Все материалы в одном HTML-файле • Работает без интернета</p>
+    </div>
+
+    <script>
+        // Данные для 10 пропусков: правильный ответ и дистракторы
+        const gapsData = [
+            {
+                id: 1,
+                correct: "завершенный внешний электронный слой",
+                options: [
+                    "завершенный внешний электронный слой", 
+                    "незавершенный внешний электронный слой", 
+                    "частично заполненный электронный слой",
+                    "внутренний электронный слой"
+                ]
+            },
+            {
+                id: 2,
+                correct: "гелия",
+                options: ["гелия", "неона", "аргона", "ксенона"]
+            },
+            {
+                id: 3,
+                correct: "8 электронов",
+                options: ["8 электронов", "6 электронов", "7 электронов", "10 электронов"]
+            },
+            {
+                id: 4,
+                correct: "присоединения",
+                options: ["присоединения", "передачи", "захвата", "перераспределения"]
+            },
+            {
+                id: 5,
+                correct: "отдачи своих внешних электронов",
+                options: [
+                    "отдачи своих внешних электронов", 
+                    "потери своих внешних электронов", 
+                    "передачи своих внешних электронов",
+                    "высвобождения своих внешних электронов"
+                ]
+            },
+            {
+                id: 6,
+                correct: "отрицательно заряженные",
+                options: ["отрицательно заряженные", "положительно заряженные", "нейтральные", "электронейтральные"]
+            },
+            {
+                id: 7,
+                correct: "анионы",
+                options: ["анионы", "катионы", "нейтроны", "протоны"]
+            },
+            {
+                id: 8,
+                correct: "положительно заряженные",
+                options: ["положительно заряженные", "отрицательно заряженные", "нейтральные", "полярные"]
+            },
+            {
+                id: 9,
+                correct: "катионы",
+                options: ["катионы", "анионы", "ионы", "изотопы"]
+            },
+            {
+                id: 10,
+                correct: "ионную",
+                options: ["ионную", "ковалентную", "металлическую", "водородную"]
+            }
+        ];
+
+        // Перемешивание массива (алгоритм Фишера-Йетса)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Инициализация игры
+        function initGame() {
+            // Для каждого пропуска создаем выпадающий список
+            gapsData.forEach(gap => {
+                const container = document.getElementById(`gap${gap.id}-container`);
+                container.innerHTML = ''; // Очищаем контейнер
+                
+                // Добавляем номер пропуска (скрытый для учеников, но используется для обратной связи)
+                const gapNumber = document.createElement('span');
+                gapNumber.className = 'gap-number';
+                gapNumber.textContent = ``;
+                gapNumber.style.display = 'none'; // Скрываем цифры
+                container.appendChild(gapNumber);
+                
+                // Создаем выпадающий список
+                const select = document.createElement('select');
+                select.id = `gap${gap.id}`;
+                
+                // Перемешиваем варианты ответов
+                const shuffledOptions = shuffleArray([...gap.options]);
+                
+                // Добавляем пустой вариант по умолчанию
+                const defaultOption = document.createElement('option');
+                defaultOption.value = "";
+                defaultOption.textContent = "Выберите...";
+                defaultOption.disabled = true;
+                defaultOption.selected = true;
+                select.appendChild(defaultOption);
+                
+                // Добавляем варианты ответов
+                shuffledOptions.forEach(option => {
+                    const optionElement = document.createElement('option');
+                    optionElement.value = option;
+                    optionElement.textContent = option;
+                    select.appendChild(optionElement);
+                });
+                
+                container.appendChild(select);
+            });
+            
+            // Скрываем результат
+            document.getElementById('result-container').style.display = 'none';
+        }
+
+        // Проверка ответов
+        function checkAnswers() {
+            // Проверяем, все ли пропуски заполнены
+            let allFilled = true;
+            gapsData.forEach(gap => {
+                const select = document.getElementById(`gap${gap.id}`);
+                if (!select.value) {
+                    allFilled = false;
+                    // Подсвечиваем незаполненные поля
+                    select.style.borderColor = '#ff9800';
+                    select.style.backgroundColor = '#fff3e0';
+                } else {
+                    select.style.borderColor = '#80bfff';
+                    select.style.backgroundColor = '#f0f9ff';
+                }
+            });
+            
+            if (!allFilled) {
+                alert("Пожалуйста, заполните все 10 пропусков перед проверкой!");
+                return;
+            }
+            
+            // Проверяем ответы
+            let correctCount = 0;
+            const feedback = [];
+            
+            gapsData.forEach(gap => {
+                const select = document.getElementById(`gap${gap.id}`);
+                const userAnswer = select.value;
+                const isCorrect = userAnswer === gap.correct;
+                
+                if (isCorrect) {
+                    correctCount++;
+                    feedback.push(`
+                        <div class="feedback-item correct-answer">
+                            ✅ <strong>Пропуск ${gap.id}:</strong> Молодец! Ответ верный.
+                        </div>
+                    `);
+                } else {
+                    feedback.push(`
+                        <div class="feedback-item wrong-answer">
+                            ❌ <strong>Пропуск ${gap.id}:</strong> Почти! Вы выбрали "${userAnswer}", а правильный ответ: <strong>"${gap.correct}"</strong>.
+                        </div>
+                    `);
+                }
+            });
+            
+            // Отображаем результат
+            const resultContainer = document.getElementById('result-container');
+            const resultTitle = document.getElementById('result-title');
+            const scoreDisplay = document.getElementById('score-display');
+            const feedbackContainer = document.getElementById('feedback');
+            
+            // Определяем заголовок результата
+            const percentage = (correctCount / gapsData.length) * 100;
+            if (percentage === 100) {
+                resultTitle.innerHTML = "🎉 Отличная работа! Все 10 ответов правильные!";
+                resultContainer.className = "result correct";
+            } else if (percentage >= 80) {
+                resultTitle.innerHTML = "👍 Отличный результат!";
+                resultContainer.className = "result correct";
+            } else if (percentage >= 60) {
+                resultTitle.innerHTML = "😊 Хорошо, но можно лучше!";
+                resultContainer.className = "result incorrect";
+            } else if (percentage >= 40) {
+                resultTitle.innerHTML = "🤔 Неплохо, но стоит повторить тему!";
+                resultContainer.className = "result incorrect";
+            } else {
+                resultTitle.innerHTML = "📚 Нужно повторить материал!";
+                resultContainer.className = "result incorrect";
+            }
+            
+            // Показываем счет
+            scoreDisplay.textContent = `${correctCount}/${gapsData.length} правильных`;
+            
+            // Показываем обратную связь
+            feedbackContainer.innerHTML = feedback.join('');
+            
+            // Отображаем контейнер с результатами
+            resultContainer.style.display = 'block';
+            
+            // Прокручиваем страницу к результатам
+            resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Сброс игры
+        function resetGame() {
+            // Сбрасываем выпадающие списки
+            gapsData.forEach(gap => {
+                const select = document.getElementById(`gap${gap.id}`);
+                select.selectedIndex = 0;
+                select.style.borderColor = '#80bfff';
+                select.style.backgroundColor = '#f0f9ff';
+            });
+            
+            // Скрываем результат
+            document.getElementById('result-container').style.display = 'none';
+            
+            // Перемешиваем варианты ответов заново
+            gapsData.forEach(gap => {
+                const select = document.getElementById(`gap${gap.id}`);
+                // Сохраняем правильный ответ
+                const correctAnswer = gap.correct;
+                
+                // Удаляем все опции, кроме первой (заголовок)
+                while (select.options.length > 1) {
+                    select.remove(1);
+                }
+                
+                // Перемешиваем варианты ответов
+                const shuffledOptions = shuffleArray([...gap.options]);
+                
+                // Добавляем перемешанные варианты
+                shuffledOptions.forEach(option => {
+                    const optionElement = document.createElement('option');
+                    optionElement.value = option;
+                    optionElement.textContent = option;
+                    select.appendChild(optionElement);
+                });
+            });
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            initGame();
+            
+            // Назначаем обработчики событий
+            document.getElementById('check-btn').addEventListener('click', checkAnswers);
+            document.getElementById('reset-btn').addEventListener('click', resetGame);
+            
+            // Сбрасываем стиль при выборе варианта
+            gapsData.forEach(gap => {
+                const select = document.getElementById(`gap${gap.id}`);
+                select.addEventListener('change', function() {
+                    this.style.borderColor = '#80bfff';
+                    this.style.backgroundColor = '#f0f9ff';
+                });
+            });
+            
+            // Добавляем анимацию для кнопок
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.addEventListener('mousedown', function() {
+                    this.style.transform = 'translateY(4px)';
+                    this.style.boxShadow = '0 2px 0';
+                });
+                button.addEventListener('mouseup', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 6px 0';
+                });
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 6px 0';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
